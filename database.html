@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typology Database</title>
+    <link rel="icon" type="image/png" href="images/favicon3.png">
+    <link rel="stylesheet" href="database.css">
+</head>
+
+<body>
+    <div id="dots-container"></div>
+
+    <header class="db-header">
+        <h1>TYPOLOGY DATABASE</h1>
+    </header>
+
+    <!-- Filters -->
+    <section class="filters">
+        <div class="filter-row">
+            <label for="series-filter">Search by Series</label>
+            <select id="series-filter"></select>
+        </div>
+
+        <div class="filter-row">
+            <label>Search by Type</label>
+            <div class="type-filter-group">
+                <select id="socionics-filter"></select>
+                <select id="enneagram-filter"></select>
+                <select id="psychosophy-filter"></select>
+            </div>
+        </div>
+
+        <div class="add-entries-row">
+            <a href="add-entry.html" class="add-entries-btn">Add Entries here!</a>
+        </div>
+    </section>
+
+    <!-- Entries container -->
+    <main id="entries-container"></main>
+
+    <div id="pagination-controls" class="pagination-controls"></div>
+
+    <script src="database.js"></script>
+</body>
+
+</html>

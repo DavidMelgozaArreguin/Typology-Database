@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add New Entry – Keito's Database</title>
+  <link rel="icon" type="image/png" href="images/favicon2.png">
+  <link rel="stylesheet" href="add-entry.css">
+</head>
+
+<body>
+  <div id="dots-container"></div>
+
+  <main class="add-entry-wrapper">
+    <!-- Image Drop Zone (always visible until image dropped) -->
+    <div id="drop-zone" class="drop-zone">
+      <p>DROP THE IMAGE OF THE ENTRY HERE! ^_^</p>
+      <input type="file" id="file-input" accept="image/*" hidden>
+      <img id="image-preview" class="hidden" alt="Preview">
+      <button id="change-image" class="hidden">Change Image</button>
+    </div>
+
+    <!-- Rest of the form (hidden until image is provided) -->
+    <form id="entry-form" class="entry-form hidden">
+      <section class="basic-info">
+        <div class="field">
+          <label for="entry-name">Entry Name</label>
+          <input type="text" id="entry-name" required>
+        </div>
+
+        <div class="field series-field">
+          <label>Series</label>
+          <div class="series-toggle">
+            <label class="toggle-label">
+              <input type="radio" name="new-series" value="no" checked> No
+            </label>
+            <label class="toggle-label">
+              <input type="radio" name="new-series" value="yes"> Yes
+            </label>
+          </div>
+          <div id="existing-series-container">
+            <select id="existing-series"></select>
+          </div>
+          <div id="new-series-container" class="hidden">
+            <input type="text" id="new-series" placeholder="Write the series here!">
+          </div>
+        </div>
+      </section>
+
+      <section class="typology-columns">
+        <!-- Socionics -->
+        <div class="typology-col socionics">
+          <h3>Socionics</h3>
+          <div class="quadra alpha" style="--quadra-color:#8E4EBA">
+            <h4>Alpha</h4>
+            <div class="type-buttons">
+              <button type="button" class="type-btn" data-type="LII">
+                <img src="images/socionics/lii.png" alt="LII" class="type-icon">
+                LII "Robespierre"
+              </button>
+              <button type="button" class="type-btn" data-type="ILE">
+                <img src="images/socionics/ile.png" alt="ILE" class="type-icon">
+                ILE "Don Quixote"
+              </button>
+              <button type="button" class="type-btn" data-type="SEI">
+                <img src="images/socionics/sei.png" alt="SEI" class="type-icon">
+                SEI "Dumas"
+              </button>
+              <button type="button" class="type-btn" data-type="ESE">
+                <img src="images/socionics/ese.png" alt="ESE" class="type-icon">
+                ESE "Hugo"
+              </button>
+            </div>
+          </div>
+          <div class="quadra beta" style="--quadra-color:#AF4F4B">
+            <h4>Beta</h4>
+            <div class="type-buttons">
+              <button type="button" class="type-btn" data-type="LSI">
+                <img src="images/socionics/lsi.png" alt="LSI" class="type-icon">
+                LSI "Maxim"
+              </button>
+              <button type="button" class="type-btn" data-type="SLE">
+                <img src="images/socionics/sle.png" alt="SLE" class="type-icon">
+                SLE "Zhukov"
+              </button>
+              <button type="button" class="type-btn" data-type="IEI">
+                <img src="images/socionics/iei.png" alt="IEI" class="type-icon">
+                IEI "Yesenin"
+              </button>
+              <button type="button" class="type-btn" data-type="EIE">
+                <img src="images/socionics/eie.png" alt="EIE" class="type-icon">
+                EIE "Hamlet"
+              </button>
+            </div>
+          </div>
+          <div class="quadra gamma" style="--quadra-color:#82C753">
+            <h4>Gamma</h4>
+            <div class="type-buttons">
+              <button type="button" class="type-btn" data-type="ESI">
+                <img src="images/socionics/esi.png" alt="ESI" class="type-icon">
+                ESI "Dreiser"
+              </button>
+              <button type="button" class="type-btn" data-type="SEE">
+                <img src="images/socionics/see.png" alt="SEE" class="type-icon">
+                SEE "Caesar"
+              </button>
+              <button type="button" class="type-btn" data-type="ILI">
+                <img src="images/socionics/ili.png" alt="ILI" class="type-icon">
+                ILI "Balzac"
+              </button>
+              <button type="button" class="type-btn" data-type="LIE">
+                <img src="images/socionics/lie.png" alt="LIE" class="type-icon">
+                LIE "Jack London"
+              </button>
+            </div>
+          </div>
+          <div class="quadra delta" style="--quadra-color:#4FB8BE">
+            <h4>Delta</h4>
+            <div class="type-buttons">
+              <button type="button" class="type-btn" data-type="EII">
+                <img src="images/socionics/eii.png" alt="EII" class="type-icon">
+                EII "Dostoevsky"
+              </button>
+              <button type="button" class="type-btn" data-type="IEE">
+                <img src="images/socionics/iee.png" alt="IEE" class="type-icon">
+                IEE "Huxley"
+              </button>
+              <button type="button" class="type-btn" data-type="SLI">
+                <img src="images/socionics/sli.png" alt="SLI" class="type-icon">
+                SLI "Gabin"
+              </button>
+              <button type="button" class="type-btn" data-type="LSE">
+                <img src="images/socionics/lse.png" alt="LSE" class="type-icon">
+                LSE "Stirlitz"
+              </button>
+            </div>
+          </div>
+          <button type="button" id="unsure-btn" class="unsure-btn">Unsure?</button>
+          <p class="selection-note"><span id="selected-socionics-count">0</span> selected</p>
+        </div>
+
+        <!-- Enneagram (placeholder for now, simple selection) -->
+        <div class="typology-col enneagram">
+          <h3>Enneagram</h3>
+          <!-- Wheel container -->
+          <div class="enneagram-wheel" id="enneagram-wheel">
+            <img src="images/enneagram.png" alt="Enneagram star" id="enneagram-star-bg" />
+
+            <!-- Number buttons (positions fixed via inline styles) -->
+            <button type="button" class="enneagram-number" data-type="9"
+              style="left:228px; top:28px; z-index:1;">9</button>
+            <button type="button" class="enneagram-number" data-type="1"
+              style="left:356.56px; top:74.8px; z-index:1;">1</button>
+            <button type="button" class="enneagram-number" data-type="2"
+              style="left:424.96px; top:193.28px; z-index:1;">2</button>
+            <button type="button" class="enneagram-number" data-type="3"
+              style="left:401.2px; top:328px; z-index:1;">3</button>
+            <button type="button" class="enneagram-number" data-type="4"
+              style="left:296.4px; top:415.94px; z-index:1;">4</button>
+            <button type="button" class="enneagram-number" data-type="5"
+              style="left:159.6px; top:415.94px; z-index:1;">5</button>
+            <button type="button" class="enneagram-number" data-type="6"
+              style="left:54.8px; top:328px; z-index:1;">6</button>
+            <button type="button" class="enneagram-number" data-type="7"
+              style="left:31.04px; top:193.28px; z-index:1;">7</button>
+            <button type="button" class="enneagram-number" data-type="8"
+              style="left:99.44px; top:74.8px; z-index:1;">8</button>
+
+          </div>
+
+
+          <!-- Subtype buttons (below the wheel) -->
+          <div class="subtype-buttons">
+            <button type="button" class="subtype-btn" data-instinct="SP">SP</button>
+            <button type="button" class="subtype-btn" data-instinct="SX">SX</button>
+            <button type="button" class="subtype-btn" data-instinct="SO">SO</button>
+          </div>
+
+          <!-- Unsure toggle -->
+          <button type="button" id="enneagram-unsure" class="unsure-btn">Unsure?</button>
+
+          <p class="selection-note">
+            <span id="selected-enneagram-count">0</span> types,
+            <span id="selected-subtype-count">0</span> subtypes selected
+          </p>
+        </div>
+
+
+
+        <!-- Psychosophy (placeholder) -->
+        <div class="typology-col psychosophy">
+          <h3>Psychosophy</h3>
+
+          <div class="psycho-groups">
+
+            <!-- 1st Logic -->
+            <div class="psycho-group" style="--group-color:#AF4D99">
+              <h4>1st Logic "Dogmatics"</h4>
+              <div class="psycho-buttons">
+                <button type="button" class="psycho-type-btn" data-type="LVFE">
+                  <img src="images/psychosophy/LVFE.png" alt="LVFE" class="type-icon">
+                  LVFE "Lao-Tzu"
+                </button>
+                <button type="button" class="psycho-type-btn" data-type="LVEF">
+                  <img src="images/psychosophy/LVEF.png" alt="LVEF" class="type-icon">
+                  LVEF "Einstein"
+                </button>
+                <button type="button" class="psycho-type-btn" data-type="LFVE">
+                  <img src="images/psychosophy/LFVE.png" alt="LFVE" class="type-icon">
+                  LFVE "Plato"
+                </button>
+                <button type="button" class="psycho-type-btn" data-type="LEVF">
+                  <img src="images/psychosophy/LEVF.png" alt="LEVF" class="type-icon">
+                  LEVF "Pascal"
+                </button>
+                <button type="button" class="psycho-type-btn" data-type="LEFV">
+                  <img src="images/psychosophy/LEFV.png" alt="LEFV" class="type-icon">
+                  LEFV "Augustine"
+                </button>
+                <button type="button" class="psycho-type-btn" data-type="LFEV">
+                  <img src="images/psychosophy/LFEV.png" alt="LFEV" class="type-icon">
+                  LFEV "Berthier"
+                </button>
+              </div>
+            </div>
+            
+            <!-- 1st Emotion -->
+            <div class="psycho-group" style="--group-color:#CCB25A">
+              <h4>1st Emotion "Romantics"</h4>
+              <div class="psycho-buttons">
+                <button type="button" class="psycho-type-btn" data-type="EVLF">
+                  <img src="images/psychosophy/EVLF.png" alt="EVLF" class="type-icon">
+                  EVLF "Ghazali"
+                </button>
+                <button type="button" class="psycho-type-btn" data-type="EVFL">
+                  <img src="images/psychosophy/EVFL.png" alt="EVFL" class="type-icon">
+                  EVFL "Pasternak"
+                </button>
+                <button type="button" class="psycho-type-btn" data-type="ELVF">
+                  <img src="images/psychosophy/ELVF.png" alt="ELVF" class="type-icon">
+                  ELVF "Andersen"
+                </button>
+                <button type="button" class="psycho-type-btn" data-type="EFVL">
+                  <img src="images/psychosophy/EFVL.png" alt="EFVL" class="type-icon">
+                  EFVL "Pushkin"
+                </button>
+                <button type="button" class="psycho-type-btn" data-type="EFLV">
+                  <img src="images/psychosophy/EFLV.png" alt="EFLV" class="type-icon">
+                  EFLV "Bukharin"
+                </button>
+                <button type="button" class="psycho-type-btn" data-type="ELFV">
+                  <img src="images/psychosophy/ELFV.png" alt="ELFV" class="type-icon">
+                  ELFV "Rousseau"
+                </button>
+              </div>
+            </div>
+
+            <!-- 1st Physics -->
+            <div class="psycho-group" style="--group-color:#4DAF66">
+              <h4>1st Physics "Proprietors"</h4>
+              <div class="psycho-buttons">
+                <button type="button" class="psycho-type-btn" data-type="FVLE">
+                  <img src="images/psychosophy/FVLE.png" alt="FVLE" class="type-icon">
+                  FVLE "Goethe"
+                </button>
+                <button type="button" class="psycho-type-btn" data-type="FVEL">
+                  <img src="images/psychosophy/FVEL.png" alt="FVEL" class="type-icon">
+                  FVEL "Chekhov"
+                </button>
+                <button type="button" class="psycho-type-btn" data-type="FLVE">
+                  <img src="images/psychosophy/FLVE.png" alt="FLVE" class="type-icon">
+                  FLVE "Aristippus"
+                </button>
+                <button type="button" class="psycho-type-btn" data-type="FEVL">
+                  <img src="images/psychosophy/FEVL.png" alt="FEVL" class="type-icon">
+                  FEVL "Dumas"
+                </button>
+                <button type="button" class="psycho-type-btn" data-type="FELV">
+                  <img src="images/psychosophy/FELV.png" alt="FELV" class="type-icon">
+                  FELV "Borgia"
+                </button>
+                <button type="button" class="psycho-type-btn" data-type="FLEV">
+                  <img src="images/psychosophy/FLEV.png" alt="FLEV" class="type-icon">
+                  FLEV "Epicurus"
+                </button>
+              </div>
+            </div>
+
+            <!-- 1st Volition -->
+            <div class="psycho-group" style="--group-color:#4D66AF">
+              <h4>1st Volition "Kings"</h4>
+              <div class="psycho-buttons">
+                <button type="button" class="psycho-type-btn" data-type="VFLE">
+                  <img src="images/psychosophy/VFLE.png" alt="VFLE" class="type-icon">
+                  VFLE "Napoleon"
+                </button>
+                <button type="button" class="psycho-type-btn" data-type="VFEL">
+                  <img src="images/psychosophy/VFEL.png" alt="VFEL" class="type-icon">
+                  VFEL "Tvardovsky"
+                </button>
+                <button type="button" class="psycho-type-btn" data-type="VLFE">
+                  <img src="images/psychosophy/VLFE.png" alt="VLFE" class="type-icon">
+                  VLFE "Lenin"
+                </button>
+                <button type="button" class="psycho-type-btn" data-type="VEFL">
+                  <img src="images/psychosophy/VEFL.png" alt="VEFL" class="type-icon">
+                  VEFL "Tolstoy"
+                </button>
+                <button type="button" class="psycho-type-btn" data-type="VELF">
+                  <img src="images/psychosophy/VELF.png" alt="VELF" class="type-icon">
+                  VELF "Akhmatova"
+                </button>
+                <button type="button" class="psycho-type-btn" data-type="VLEF">
+                  <img src="images/psychosophy/VLEF.png" alt="VLEF" class="type-icon">
+                  VLEF "Socrates"
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" id="psycho-unsure" class="unsure-btn">Unsure?</button>
+          <p class="selection-note">
+            <span id="selected-psycho-count">0</span> selected
+          </p>
+        </div>
+
+      </section>
+
+      <button type="submit" class="submit-btn">Save Entry</button>
+    </form>
+  </main>
+
+  <script src="add-entry.js"></script>
+</body>
+
+</html>
