@@ -1,72 +1,73 @@
+
 from pydantic import BaseModel, Field
 from typing import Optional, List
 
+
 # --- Sub-models for nested structures ---
 
-
 class Enneagram(BaseModel):
-    core: Optional[str] = None
-    tritype: Optional[str] = None
-    instinctual_variant: Optional[str] = None
+    core: Optional[str] = Field(default=None, max_length=50)
+    tritype: Optional[str] = Field(default=None, max_length=50)
+    instinctual_variant: Optional[str] = Field(default=None, max_length=50)
+    types: Optional[List[str]] = Field(default=None, max_length=20)
+    subtypes: Optional[List[str]] = Field(default=None, max_length=20)
+
 
 class Socionics(BaseModel):
-    type: Optional[str] = None          # keep for backward compatibility
-    subtype: Optional[str] = None
+    type: Optional[str] = Field(default=None, max_length=50)
+    subtype: Optional[str] = Field(default=None, max_length=50)
     functions: Optional[dict] = None
-    types: Optional[List[str]] = None    # <-- new
-    quadras: Optional[List[str]] = None  # <-- new
+    types: Optional[List[str]] = Field(default=None, max_length=20)
+    quadras: Optional[List[str]] = Field(default=None, max_length=10)
 
-class Enneagram(BaseModel):
-    core: Optional[str] = None
-    tritype: Optional[str] = None
-    instinctual_variant: Optional[str] = None
-    types: Optional[List[str]] = None      # <-- new
-    subtypes: Optional[List[str]] = None   # <-- new
-    
+
 class Psychosophy(BaseModel):
-    type: Optional[str] = None
-    subtype: Optional[str] = None
-    types: Optional[List[str]] = None
+    type: Optional[str] = Field(default=None, max_length=50)
+    subtype: Optional[str] = Field(default=None, max_length=50)
+    types: Optional[List[str]] = Field(default=None, max_length=20)
+
 
 class Typology(BaseModel):
     enneagram: Optional[Enneagram] = None
     socionics: Optional[Socionics] = None
     psychosophy: Optional[Psychosophy] = None
-    # you can add MBTI if you ever need it
-    mbti: Optional[str] = None
+    mbti: Optional[str] = Field(default=None, max_length=50)
+
 
 class AnalysisSection(BaseModel):
-    rank: Optional[str] = None
-    phrase: Optional[str] = None
-    image: Optional[str] = None
+    rank: Optional[str] = Field(default=None, max_length=100)
+    phrase: Optional[str] = Field(default=None, max_length=2000)
+    image: Optional[str] = Field(default=None, max_length=2048)
+
 
 class Analysis(BaseModel):
     feelings: Optional[AnalysisSection] = None
     preferences: Optional[AnalysisSection] = None
     intimacy: Optional[AnalysisSection] = None
-    composite: Optional[dict] = None  # { rank: str, note: str }
+    composite: Optional[dict] = None
+
 
 # --- Main Character Model ---
 
 class Character(BaseModel):
-    name: str
-    source: Optional[str] = None
-    series: Optional[str] = None
-    image: Optional[str] = None  # main card image
-    sprite: Optional[str] = None  # full/half body for modals
+    name: str = Field(min_length=1, max_length=120)
+    source: Optional[str] = Field(default=None, max_length=200)
+    series: Optional[str] = Field(default=None, max_length=200)
+    image: Optional[str] = Field(default=None, max_length=2048)
+    sprite: Optional[str] = Field(default=None, max_length=2048)
     typology: Optional[Typology] = None
     analysis: Optional[Analysis] = None
-    tags: Optional[List[str]] = []
-    notes: Optional[str] = None
+    tags: Optional[List[str]] = Field(default_factory=list, max_length=50)
+    notes: Optional[str] = Field(default=None, max_length=10000)
 
-# Model for updating (all fields optional)
+
 class CharacterUpdate(BaseModel):
-    name: Optional[str] = None
-    source: Optional[str] = None
-    series: Optional[str] = None
-    image: Optional[str] = None
-    sprite: Optional[str] = None
+    name: Optional[str] = Field(default=None, min_length=1, max_length=120)
+    source: Optional[str] = Field(default=None, max_length=200)
+    series: Optional[str] = Field(default=None, max_length=200)
+    image: Optional[str] = Field(default=None, max_length=2048)
+    sprite: Optional[str] = Field(default=None, max_length=2048)
     typology: Optional[Typology] = None
     analysis: Optional[Analysis] = None
-    tags: Optional[List[str]] = None
-    notes: Optional[str] = None
+    tags: Optional[List[str]] = Field(default=None, max_length=50)
+    notes: Optional[str] = Field(default=None, max_length=10000)

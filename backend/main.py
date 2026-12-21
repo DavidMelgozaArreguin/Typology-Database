@@ -1,45 +1,104 @@
-from fastapi import FastAPI, File, UploadFile
+import os
+import uuid
+from io import BytesIO
+
+from fastapi import FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
-from fastapi import FastAPI, File, UploadFile, Request
-import os
-import shutil
-import uuid
+from PIL import Image, UnidentifiedImageError
 
 from routes.characters import router as characters_router
 
-app = FastAPI(title="Keito's Personality Database")
 
-# Allow frontend to talk to backend
+app = FastAPI(title="David's Personality Database")
+
+# CORS: configure allowed origins through the environment.
+allowed_origins = os.getenv(
+    "ALLOWED_ORIGINS",
+    "http://localhost:3000,http://localhost:5173"
+).split(",")
+
+allowed_origins = [
+    origin.strip()
+    for origin in allowed_origins
+    if origin.strip()
+]
+
+allowed_origins.append("null")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=allowed_origins,
     allow_credentials=False,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "PUT", "DELETE"],
+    allow_headers=["Content-Type", "Authorization"],
 )
 
-# Static files for uploaded images
-os.makedirs("uploads", exist_ok=True)
-app.mount("/uploads", StaticFiles(directory="uploads"), name="uploads")
+# Image upload configuration
+UPLOAD_DIR = "uploads"
+MAX_FILE_SIZE = 5 * 1024 * 1024
+ALLOWED_FORMATS = {
+    "JPEG": ".jpg",
+    "PNG": ".png",
+    "WEBP": ".webp",
+}
 
-# Upload endpoint
+os.makedirs(UPLOAD_DIR, exist_ok=True)
+
+app.mount(
+    "/uploads",
+    StaticFiles(directory=UPLOAD_DIR),
+    name="uploads"
+)
+
+
 @app.post("/api/upload-image")
 async def upload_image(request: Request, file: UploadFile = File(...)):
-    # Generate unique filename
-    ext = os.path.splitext(file.filename)[1] or ".png"
-    filename = f"{uuid.uuid4().hex}{ext}"
-    file_path = f"uploads/{filename}"
+
+    contents = await file.read(MAX_FILE_SIZE + 1)
+    await file.close()
+
+    if not contents:
+        raise HTTPException(status_code=400, detail="Empty file")
+
+    if len(contents) > MAX_FILE_SIZE:
+        raise HTTPException(status_code=413, detail="Image exceeds 5 MB limit")
+
+    try:
+        with Image.open(BytesIO(contents)) as image:
+            image.verify()
+
+        with Image.open(BytesIO(contents)) as image:
+            image_format = image.format
+
+            if image_format not in ALLOWED_FORMATS:
+                raise HTTPException(
+                    status_code=400,
+                    detail="Only JPEG, PNG and WebP images are allowed"
+                )
+
+    except UnidentifiedImageError:
+        raise HTTPException(status_code=400, detail="Invalid image file")
+    except OSError:
+        raise HTTPException(status_code=400, detail="Invalid or corrupted image")
+
+    extension = ALLOWED_FORMATS[image_format]
+    filename = f"{uuid.uuid4().hex}{extension}"
+    file_path = os.path.join(UPLOAD_DIR, filename)
 
     with open(file_path, "wb") as buffer:
-        shutil.copyfileobj(file.file, buffer)
+        buffer.write(contents)
 
-    # Return full URL
     base_url = str(request.base_url).rstrip("/")
-    return {"url": f"{base_url}/uploads/{filename}"}
+
+    return {
+        "url": f"{base_url}/uploads/{filename}"
+    }
+
 
 app.include_router(characters_router)
 
+
 @app.get("/")
 def root():
-    return {"message": "Welcome to Keito's Personality Database API"}
+    return {"message": "Welcome to David's Personality Database API"}
